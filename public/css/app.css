@@ -1,0 +1,574 @@
+
+/* ==========================================================================
+   VARIABLES ET POLICES
+   ========================================================================== */
+:root {
+    --ink-900: #16231F;
+    --ink-700: #2B3B36;
+    --ink-500: #5C6B63;
+    --paper: #F3F4EF;
+    --paper-2: #E8E9E0;
+    --paper-3: #FCFCF9;
+    --line: #D7D9CD;
+    --teal: #2F6F62;
+    --teal-dark: #20504A;
+    --ochre: #B4832E;
+    --brick: #A33B2A;
+    --green: #3F7D4A;
+    --display: 'Zilla Slab', serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink-900);
+}
+
+/* ==========================================================================
+   STRUCTURE GLOBALE (SIDEBAR + MAIN)
+   ========================================================================== */
+.app {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: var(--ink-900);
+    color: var(--paper-2);
+    padding: 22px 0;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+main {
+    padding: 26px 34px 60px 34px;
+    max-width: 1200px;
+}
+
+/* ==========================================================================
+   SIDEBAR & NAVIGATION
+   ========================================================================== */
+.brand {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 600;
+    color: #fff;
+    padding: 0 22px 18px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    margin-bottom: 10px;
+    letter-spacing: 0.2px;
+}
+
+.brand small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ochre);
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+    text-transform: uppercase;
+}
+
+.nav-group { margin-top: 14px; }
+
+.nav-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-500);
+    padding: 6px 22px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    font-size: 13.5px;
+    color: var(--paper-2);
+    cursor: pointer;
+    text-decoration: none; /* Pour Laravel <a> */
+    border-left: 3px solid transparent;
+    transition: background .12s, color .12s;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.05); color: #fff; }
+
+.nav-item.active {
+    background: rgba(255,255,255,0.08);
+    border-left: 3px solid var(--ochre);
+    color: #fff;
+    font-weight: 500;
+}
+
+.nav-icon { width: 16px; text-align: center; opacity: .85; font-size: 14px; }
+
+.sidebar-foot {
+    margin-top: auto;
+    padding: 14px 22px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    color: var(--ink-500);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--teal); color: #fff;
+    font-family: var(--mono); font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* ==========================================================================
+   COMPOSANTS UI (BOUTONS, TITRES, CACHETS)
+   ========================================================================== */
+.topbar { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 22px; }
+
+.page-title { font-family: var(--display); font-size: 26px; font-weight: 600; color: var(--ink-900); margin: 0; }
+
+.breadcrumb { font-family: var(--mono); font-size: 11px; color: var(--ink-500); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 4px; }
+
+.btn {
+    font-family: var(--body); font-size: 13px; font-weight: 500;
+    padding: 9px 18px; border-radius: 3px; cursor: pointer;
+    border: 1px solid var(--teal); background: var(--teal); color: #fff;
+    text-decoration: none; display: inline-flex; align-items: center;
+}
+
+.btn:hover { background: var(--teal-dark); }
+
+.btn.secondary { background: transparent; color: var(--ink-700); border: 1px solid var(--line); }
+
+.btn.secondary:hover { background: var(--paper-2); }
+
+/* Cachets / Badges */
+.cachet {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 10px; letter-spacing: 0.8px;
+    text-transform: uppercase; font-weight: 600; padding: 4px 10px;
+    border: 2px solid currentColor; border-radius: 20px;
+    transform: rotate(-2deg); position: relative;
+}
+.cachet.actif, .cachet.soldé { color: var(--green); }
+.cachet.inactif, .cachet.résilié { color: var(--ink-500); }
+.cachet.encours { color: var(--teal); }
+.cachet.attention, .cachet.solde_dû { color: var(--ochre); }
+
+/* ==========================================================================
+   TABLEAUX ET LISTES
+   ========================================================================== */
+.panel {
+    background: var(--paper-3); border: 1px solid var(--line);
+    border-radius: 4px; margin-bottom: 20px; overflow: hidden;
+}
+
+.panel-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px; border-bottom: 1px solid var(--line);
+    font-family: var(--display); font-weight: 600; font-size: 16px;
+}
+
+.panel-body { padding: 18px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+
+thead th {
+    text-align: left; font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: .6px; text-transform: uppercase; color: var(--ink-500);
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+}
+
+tbody td { padding: 12px 14px; border-bottom: 1px solid var(--paper-2); }
+
+tbody tr:hover { background: #F8F9F5; }
+
+.mono { font-family: var(--mono); font-size: 12px; }
+
+.name-cell { font-weight: 600; color: var(--ink-900); }
+
+.sub { font-size: 11.5px; color: var(--ink-500); margin-top: 2px; }
+
+.row-link { color: var(--teal-dark); text-decoration: none; font-weight: 500; cursor: pointer; }
+
+/* ==========================================================================
+   KPI CARDS (DASHBOARD)
+   ========================================================================== */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+
+.kpi-card {
+    background: var(--paper-3); border: 1px solid var(--line);
+    border-radius: 4px; padding: 16px 18px; position: relative;
+}
+
+.kpi-tab {
+    position: absolute; top: -9px; left: 14px;
+    background: var(--ink-900); color: var(--paper-2);
+    font-family: var(--mono); font-size: 9px; letter-spacing: 1px;
+    padding: 2px 8px; border-radius: 2px;
+}
+
+.kpi-num { font-family: var(--display); font-size: 32px; font-weight: 600; margin-top: 6px; }
+
+.kpi-label { font-size: 12px; color: var(--ink-500); margin-top: 2px; }
+
+/* ==========================================================================
+   FORMULAIRES
+   ========================================================================== */
+.form-section { margin-bottom: 24px; }
+
+.form-section-title {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 1.2px;
+    text-transform: uppercase; color: var(--teal-dark);
+    padding-bottom: 6px; margin-bottom: 16px; border-bottom: 1px solid var(--line);
+}
+
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.field.span2 { grid-column: span 2; }
+
+.field.span3 { grid-column: span 3; }
+
+.field label { font-size: 12.5px; font-weight: 500; color: var(--ink-700); }
+
+.field label.req::after { content: " *"; color: var(--brick); }
+
+.field input, .field select, .field textarea {
+    font-family: var(--body); font-size: 14px;
+    padding: 10px 12px; border: 1px solid var(--line); border-radius: 3px;
+    background: var(--paper-3); color: var(--ink-900); outline: none;
+}
+
+.field input:focus { border-color: var(--teal); }
+
+.form-actions {
+    display: flex; justify-content: flex-end; gap: 12px;
+    margin-top: 10px; padding-top: 20px; border-top: 1px solid var(--line);
+}
+
+/* ==========================================================================
+   ALERTES ET JETONS
+   ========================================================================== */
+.alert-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px dashed var(--line);
+    font-size: 13.5px;
+}
+
+.alert-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.alert-dot.o { background: var(--ochre); }
+.alert-dot.r { background: var(--brick); }
+
+.pay-chip {
+    display: inline-block; font-family: var(--mono); font-size: 10.5px;
+    padding: 2px 7px; border-radius: 2px; margin: 1px 4px 1px 0;
+}
+.pay-chip.pay-wait { background: #EFEFE8; color: var(--ink-500); }
+.pay-chip.pay-ok { background: #DCEAE0; color: var(--green); }
+.pay-chip.pay-due { background: #F2E4C7; color: var(--ochre); }
+
+/* ==========================================================================
+   SERVICES CARDS (VUE SERVICES)
+   ========================================================================== */
+.service-card {
+    background: var(--paper-3); border: 1px solid var(--line); border-radius: 4px;
+    padding: 18px 22px; margin-bottom: 14px;
+}
+
+.service-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+
+.service-num { font-family: var(--mono); font-size: 11px; color: var(--ink-500); }
+
+.service-title { font-family: var(--display); font-size: 18px; font-weight: 600; margin: 2px 0 4px 0; }
+
+.service-mid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    padding: 14px 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line);
+    margin-bottom: 14px;
+}
+
+.pay-block .pl { font-size: 10px; text-transform: uppercase; letter-spacing: .6px; color: var(--ink-500); font-family: var(--mono); margin-bottom: 4px; }
+.pay-block .pv { font-size: 14px; font-weight: 600; }
+
+
+/* Style compact pour le tableau */
+table tbody td {
+    padding: 6px 14px !important; /* Réduit l'espace vertical */
+    vertical-align: middle;
+}
+
+.name-cell {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Aligner les actions sur une seule ligne pour gagner de la place */
+.action-links {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+/* Style compact pour le tableau */
+table tbody td {
+    padding: 6px 14px !important; /* Réduit l'espace vertical */
+    vertical-align: middle;
+}
+
+.name-cell {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* Aligner les actions sur une seule ligne pour gagner de la place */
+.action-links {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+/*pour  lexportation */
+
+@media print {
+    .sidebar, .topbar .btn, .panel-body form, .sidebar-foot { display: none !important; }
+    .app { display: block !important; }
+    main { padding: 0 !important; width: 100% !important; }
+    .panel { border: 1px solid #000 !important; page-break-inside: avoid; }
+    .kpi-card { border: 1px solid #000 !important; }
+}
+
+
+th.sortable {
+    cursor: pointer;
+    white-space: nowrap;
+}
+th.sortable a {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+th.sortable:hover {
+    background-color: var(--paper-2);
+}
+.sort-icon {
+    font-size: 10px;
+    opacity: 0.3;
+}
+.sort-icon.active {
+    opacity: 1;
+    color: var(--teal);
+}
+
+
+/* ==========================================================================
+   OPTIMISATION DU TABLEAU DE BORD (DASHBOARD)
+   ========================================================================== */
+
+/* 1. Bloc Outils Comptables (Excel) */
+.excel-tool-panel {
+    background: #ffffff !important;
+    border: 1px solid var(--line);
+    border-top: 3px solid #1D6F42; /* Vert Excel */
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.btn-excel {
+    background: #1D6F42;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.btn-excel:hover {
+    background: #145533;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(29, 111, 66, 0.2);
+}
+
+/* Style de l'input d'importation pour qu'il soit plus propre */
+input[type="file"]::file-selector-button {
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+/* 2. Affinage des KPI Cards */
+.kpi-card {
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-bottom: 2px solid var(--teal);
+}
+
+.kpi-num {
+    font-size: 36px;
+    letter-spacing: -1px;
+    color: var(--ink-900);
+}
+
+/* 3. Cachets (Badges) plus "Pill-style" */
+.cachet {
+    border-radius: 4px; /* Un peu moins arrondi pour faire pro */
+    font-size: 9px;
+    padding: 2px 8px;
+    border: 1.5px solid currentColor;
+    background: transparent;
+    transform: rotate(0deg); /* On enlève la rotation sur le dashboard pour plus de sérieux */
+}
+
+.cachet.actif { background: rgba(63, 125, 74, 0.05); }
+
+/* 4. Listes et Tableaux compacts */
+.panel table tr td {
+    padding: 10px 15px !important;
+    font-size: 13px;
+}
+
+.panel table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Aligner les montants Dh à droite pour la lisibilité comptable */
+.val-compta {
+    font-family: var(--mono);
+    text-align: right;
+    font-weight: 600;
+    color: var(--ink-700);
+}
+
+/* 5. Message d'alerte (Dot) */
+.alert-dot {
+    width: 7px;
+    height: 7px;
+    box-shadow: 0 0 0 3px rgba(180, 131, 46, 0.1);
+}
+
+
+/* LA BARRE UTILITAIRE EXCEL */
+.excel-utility-bar {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid #1D6F42; /* Excel Green */
+    border-radius: 6px;
+    padding: 15px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.utility-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.utility-info .icon {
+    font-size: 24px;
+}
+
+.utility-info strong {
+    display: block;
+    font-family: var(--display);
+    font-size: 15px;
+    color: var(--ink-900);
+}
+
+.utility-info p {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--ink-500);
+}
+
+.utility-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.export-group {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-util {
+    background: var(--paper);
+    color: var(--ink-700);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 15px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    transition: all 0.2s;
+}
+
+.btn-util:hover {
+    background: #fff;
+    border-color: #1D6F42;
+    color: #1D6F42;
+    transform: translateY(-1px);
+}
+
+/* IMPORT MINI FORM */
+.import-mini-form {
+    position: relative;
+    border-left: 1px dashed var(--line);
+    padding-left: 20px;
+}
+
+.import-mini-form input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.import-mini-form label {
+    display: block;
+    background: #1D6F42;
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.import-mini-form label:hover {
+    background: #145533;
+}
